@@ -52,11 +52,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'];
 
-// --- 1. Static Asset Handling (CSS, JS, WebP, PNG, etc.) ---
-$staticFile = __DIR__ . '/frontend' . $uri;
-if ($uri !== '/' && file_exists($staticFile) && !is_dir($staticFile)) {
-    if (php_sapi_name() === 'cli-server') {
-        return false; // Built-in PHP dev server serves static files natively
+// --- 1. Static Asset Handling (CSS, JS, WebP, PNG, SVG, etc.) ---
+$relativeUri = $uri;
+if (str_starts_with($relativeUri, '/frontend/')) {
+    $relativeUri = substr($relativeUri, 9);
+}
+
+if (str_starts_with($relativeUri, '/admin/assets/')) {
+    $relativeUri = substr($relativeUri, 6);
+} elseif (str_starts_with($relativeUri, '/operador/assets/')) {
+    $relativeUri = substr($relativeUri, 9);
+}
+
+$staticFile = __DIR__ . '/frontend' . $relativeUri;
+
+if ($relativeUri !== '/' && $relativeUri !== '' && file_exists($staticFile) && !is_dir($staticFile)) {
+    if (php_sapi_name() === 'cli-server' && file_exists(__DIR__ . $uri) && !is_dir(__DIR__ . $uri)) {
+        return false;
     }
     
     $ext = pathinfo($staticFile, PATHINFO_EXTENSION);
@@ -139,22 +151,24 @@ if (str_starts_with($uri, '/api/')) {
 
 // --- 3. Frontend Pages Routing ---
 
+$cleanUri = rtrim($uri, '/');
+
 // Landing Page (Homepage)
-if ($uri === '/' || $uri === '/index.html' || $uri === '/index.php') {
+if (in_array($cleanUri, ['', '/index.html', '/index.php', '/frontend', '/frontend/index.html'], true)) {
     header("Content-Type: text/html; charset=UTF-8");
     readfile(__DIR__ . '/frontend/index.html');
     exit();
 }
 
 // Admin Dashboard
-if ($uri === '/admin' || $uri === '/admin/' || $uri === '/admin/index.html') {
+if (in_array($cleanUri, ['/admin', '/admin/index.html', '/frontend/admin', '/frontend/admin/index.html'], true)) {
     header("Content-Type: text/html; charset=UTF-8");
     readfile(__DIR__ . '/frontend/admin/index.html');
     exit();
 }
 
 // Operator Module
-if ($uri === '/operador' || $uri === '/operador/' || $uri === '/operador/index.html') {
+if (in_array($cleanUri, ['/operador', '/operador/index.html', '/frontend/operador', '/frontend/operador/index.html'], true)) {
     header("Content-Type: text/html; charset=UTF-8");
     readfile(__DIR__ . '/frontend/operador/index.html');
     exit();

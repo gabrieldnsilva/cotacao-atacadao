@@ -49,8 +49,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit();
 }
 
-$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$method = $_SERVER['REQUEST_METHOD'];
+// Dynamic Base Path Detection (works in root '/' or subfolders like '/cotacao-atacadao/')
+$scriptDir = dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php');
+$basePath = ($scriptDir === '/' || $scriptDir === '\\') ? '' : rtrim(str_replace('\\', '/', $scriptDir), '/');
+
+$rawUri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+
+if ($basePath !== '' && str_starts_with($rawUri, $basePath)) {
+    $uri = substr($rawUri, strlen($basePath));
+} else {
+    $uri = $rawUri;
+}
+if ($uri === '' || $uri === false) {
+    $uri = '/';
+}
+
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 // --- 1. Static Asset Handling (CSS, JS, WebP, PNG, SVG, etc.) ---
 $relativeUri = $uri;

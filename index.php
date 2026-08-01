@@ -38,11 +38,10 @@ use App\Models\CatalogModel;
 use App\Controllers\AuthController;
 use App\Controllers\CatalogController;
 
-// Basic CORS and Headers
+// Basic CORS Headers
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
-header("Content-Type: application/json; charset=UTF-8");
 
 // Handle preflight OPTIONS request
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
@@ -53,68 +52,116 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'];
 
-// Initialize Core Dependencies
-$db = Database::getInstance();
-$authService = new AuthService($db);
-$csvService = new CsvImportService($db);
-$catalogModel = new CatalogModel($db);
-
-// --- API Routing ---
-
-// Health Check
-if ($method === 'GET' && $uri === '/api/health') {
-    echo json_encode([
-        "status" => "ok",
-        "timestamp" => date("Y-m-d H:i:s")
-    ]);
+// --- 1. Static Asset Handling (CSS, JS, WebP, PNG, etc.) ---
+$staticFile = __DIR__ . '/frontend' . $uri;
+if ($uri !== '/' && file_exists($staticFile) && !is_dir($staticFile)) {
+    if (php_sapi_name() === 'cli-server') {
+        return false; // Built-in PHP dev server serves static files natively
+    }
+    
+    $ext = pathinfo($staticFile, PATHINFO_EXTENSION);
+    $mimeTypes = [
+        'css'  => 'text/css; charset=UTF-8',
+        'js'   => 'application/javascript; charset=UTF-8',
+        'webp' => 'image/webp',
+        'png'  => 'image/png',
+        'jpg'  => 'image/jpeg',
+        'jpeg' => 'image/jpeg',
+        'svg'  => 'image/svg+xml',
+        'ico'  => 'image/x-icon',
+    ];
+    
+    header('Content-Type: ' . ($mimeTypes[$ext] ?? 'application/octet-stream'));
+    readfile($staticFile);
     exit();
 }
 
-// Authentication Routes
-$authController = new AuthController($authService);
+// --- 2. API Routing (/api/*) ---
+if (str_starts_with($uri, '/api/')) {
+    header("Content-Type: application/json; charset=UTF-8");
 
-if ($method === 'POST' && $uri === '/api/login') {
-    $authController->login();
+    // Initialize Core Dependencies
+    $db = Database::getInstance();
+    $authService = new AuthService($db);
+    $csvService = new CsvImportService($db);
+    $catalogModel = new CatalogModel($db);
+
+    // Health Check
+    if ($method === 'GET' && $uri === '/api/health') {
+        echo json_encode([
+            "status" => "ok",
+            "timestamp" => date("Y-m-d H:i:s")
+        ]);
+        exit();
+    }
+
+    // Authentication Routes
+    $authController = new AuthController($authService);
+
+    if ($method === 'POST' && $uri === '/api/login') {
+        $authController->login();
+        exit();
+    }
+
+    if ($method === 'POST' && $uri === '/api/logout') {
+        $authController->logout();
+        exit();
+    }
+
+    if ($method === 'GET' && $uri === '/api/auth/status') {
+        $authController->status();
+        exit();
+    }
+
+    // Catalog Routes
+    $catalogController = new CatalogController($csvService, $authService, $catalogModel);
+
+    if ($method === 'GET' && $uri === '/api/catalog') {
+        $catalogController->search();
+        exit();
+    }
+
+    if ($method === 'GET' && $uri === '/api/catalog/stats') {
+        $catalogController->stats();
+        exit();
+    }
+
+    if ($method === 'POST' && $uri === '/api/catalog/upload') {
+        $catalogController->upload();
+        exit();
+    }
+
+    // API 404 Not Found
+    http_response_code(404);
+    echo json_encode(["error" => "Endpoint não encontrado"]);
     exit();
 }
 
-if ($method === 'POST' && $uri === '/api/logout') {
-    $authController->logout();
-    exit();
-}
+// --- 3. Frontend Pages Routing ---
 
-if ($method === 'GET' && $uri === '/api/auth/status') {
-    $authController->status();
-    exit();
-}
-
-// Catalog Routes
-$catalogController = new CatalogController($csvService, $authService, $catalogModel);
-
-if ($method === 'GET' && $uri === '/api/catalog') {
-    $catalogController->search();
-    exit();
-}
-
-if ($method === 'GET' && $uri === '/api/catalog/stats') {
-    $catalogController->stats();
-    exit();
-}
-
-if ($method === 'POST' && $uri === '/api/catalog/upload') {
-    $catalogController->upload();
-    exit();
-}
-
-// --- Frontend Routing ---
-
-// Serve frontend/index.html for root or handle 404
-if ($uri === '/' || $uri === '/index.php') {
+// Landing Page (Homepage)
+if ($uri === '/' || $uri === '/index.html' || $uri === '/index.php') {
     header("Content-Type: text/html; charset=UTF-8");
     readfile(__DIR__ . '/frontend/index.html');
     exit();
 }
 
-// 404 Not Found
+// Admin Dashboard
+if ($uri === '/admin' || $uri === '/admin/' || $uri === '/admin/index.html') {
+    header("Content-Type: text/html; charset=UTF-8");
+    readfile(__DIR__ . '/frontend/admin/index.html');
+    exit();
+}
+
+// Operator Module
+if ($uri === '/operador' || $uri === '/operador/' || $uri === '/operador/index.html') {
+    header("Content-Type: text/html; charset=UTF-8");
+    readfile(__DIR__ . '/frontend/operador/index.html');
+    exit();
+}
+
+// --- 4. Page 404 Not Found ---
 http_response_code(404);
-echo json_encode(["error" => "Endpoint not found"]);
+header("Content-Type: text/html; charset=UTF-8");
+echo "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'><title>404 - Não Encontrado</title></head><body style='font-family:sans-serif;text-align:center;padding:50px;'><h1>404 - Página Não Encontrada</h1><p><a href='/'>Voltar para a Página Inicial</a></p></body></html>";
+exit();

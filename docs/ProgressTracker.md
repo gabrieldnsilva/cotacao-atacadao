@@ -31,6 +31,13 @@
 
 ## 📝 Log de Alterações Recentes
 
+### 2026-08-01
+- **Fix (Routing):** Reestruturação do Front Controller (`index.php`) para isolar o cabeçalho `Content-Type: application/json` exclusivamente para rotas `/api/*`.
+- **Feature (Routing):** Adicionado roteamento amigável para a Homepage (`/`, `/index.html`), Admin (`/admin`, `/admin/`), Operador (`/operador`, `/operador/`) e captura defensiva de ativos estáticos (`/assets/*`).
+- **Fix (Dev Server):** Suporte nativo ao servidor CLI do PHP (`php -S localhost:8000`), permitindo que ativos de `frontend/` sejam servidos sem erro 404 JSON.
+- **Test (TDD):** Implementado `tests/RouterTest.php` e arquivo de configuração `phpunit.xml`. Suíte completa de 14 testes rodando e aprovada via PHPUnit.
+- **Fix (UI):** Ajustado caminho relativo do favicon em `frontend/admin/index.html` e `frontend/operador/index.html`.
+
 ### 2026-04-28
 - **Feature (Dashboard):** Implementadas estatísticas em tempo real no Dashboard Admin. Cards de "Total de Itens", "Última Atualização" e "Status do Banco" agora consomem dados reais via API `/api/catalog/stats`.
 - **Perf (PDF):** Otimizada geração de faturamento. Redução de tamanho de 10MB+ para ~500KB via compressão JPEG (0.7) e redução de escala de captura.

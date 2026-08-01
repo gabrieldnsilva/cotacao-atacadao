@@ -32,6 +32,8 @@
 ## 📝 Log de Alterações Recentes
 
 ### 2026-08-01
+- **Docs (Deploy):** Criado o guia completo de deploy em produção para Apache 2 (`docs/deploy_apache_producao.md`) com diagnóstico das causas do 404 e instruções de configuração para `mod_rewrite` e `AllowOverride All`.
+- **Fix (Routing & BasePath):** Implementada detecção dinâmica de `basePath` no `index.php` para suporte nativo a subdiretórios em produção (`/cotacao-atacadao/`) sem impactar o ambiente local (`php -S`).
 - **Fix (Routing):** Reestruturação do Front Controller (`index.php`) para isolar o cabeçalho `Content-Type: application/json` exclusivamente para rotas `/api/*`.
 - **Feature (Routing):** Adicionado roteamento amigável para a Homepage (`/`, `/index.html`), Admin (`/admin`, `/admin/`), Operador (`/operador`, `/operador/`) e captura defensiva de ativos estáticos (`/assets/*`).
 - **Fix (Dev Server):** Suporte nativo ao servidor CLI do PHP (`php -S localhost:8000`), permitindo que ativos de `frontend/` sejam servidos sem erro 404 JSON.

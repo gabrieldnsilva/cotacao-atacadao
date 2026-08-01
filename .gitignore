@@ -32,3 +32,4 @@ Thumbs.db
 .aiox/install-log.txt
 .aiox/
 .superpowers/
+.phpunit.cache/

@@ -48,7 +48,7 @@ class CsvImportServiceTest extends TestCase {
         
         $result = $this->csvService->import($invalidCsv);
         $this->assertFalse($result['success']);
-        $this->assertStringContainsString('Missing columns', $result['message']);
+        $this->assertStringContainsString('Coluna obrigatória ausente', $result['message']);
         
         unlink($invalidCsv);
     }

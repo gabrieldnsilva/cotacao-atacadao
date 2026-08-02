@@ -37,56 +37,88 @@
 		</div>
 
 		<!-- Login Section -->
-		<div class="container" id="login-section">
-			<div class="login-container">
-				<div class="card p-5 border-0 shadow-lg">
-					<div class="text-center mb-5">
-						<h1 class="navbar-brand-admin" style="font-size: 2rem">
-							ATACADÃO ADMIN
-						</h1>
-						<p class="text-muted">Acesse o portal de gestão</p>
+		<div id="login-section">
+			<!-- Top Header Bar on Login -->
+			<header class="login-header">
+				<a href="../../index.html" class="brand-lockup" title="Voltar para a Página Inicial">
+					<img
+						src="../assets/fav-Icon.webp"
+						alt="Atacadão Logo"
+						class="brand-logo-img" />
+					<div class="brand-text-group">
+						<span class="brand-text-main">ATACADÃO</span>
+						<span class="brand-text-sub">Painel Admin</span>
 					</div>
+				</a>
+				<a href="../../index.html" class="btn-back-home">
+					<ion-icon name="home-outline"></ion-icon>
+					<span>Voltar ao Início</span>
+				</a>
+			</header>
 
-					<form id="login-form">
-						<div class="mb-3">
-							<label class="form-label font-weight-bold"
-								>Usuário</label
-							>
-							<div class="input-group">
-								<span class="input-group-text bg-light border-0"
-									><ion-icon name="person-outline"></ion-icon
-								></span>
-								<input
-									type="text"
-									id="username"
-									class="form-control bg-light border-0"
-									required
-									autocomplete="username" />
-							</div>
+			<div class="container">
+				<div class="login-container">
+					<div class="login-card">
+						<div class="login-card-header">
+							<a href="../../index.html" class="brand-lockup justify-content-center mb-3">
+								<img
+									src="../assets/fav-Icon.webp"
+									alt="Atacadão Logo"
+									class="brand-logo-img" style="width: 48px; height: 48px;" />
+								<div class="brand-text-group text-start">
+									<span class="brand-text-main" style="font-size: 1.5rem;">ATACADÃO</span>
+									<span class="brand-text-sub">Portal de Gestão</span>
+								</div>
+							</a>
+							<p class="text-muted mb-0 small">Acesse com suas credenciais administrativas</p>
 						</div>
-						<div class="mb-4">
-							<label class="form-label font-weight-bold"
-								>Senha</label
-							>
-							<div class="input-group">
-								<span class="input-group-text bg-light border-0"
-									><ion-icon
-										name="lock-closed-outline"></ion-icon
-								></span>
-								<input
-									type="password"
-									id="password"
-									class="form-control bg-light border-0"
-									required
-									autocomplete="current-password" />
-							</div>
+
+						<div class="login-card-body">
+							<form id="login-form">
+								<div class="mb-3">
+									<label class="form-label font-weight-bold"
+										>Usuário</label
+									>
+									<div class="input-group">
+										<span class="input-group-text bg-light border border-end-0"
+											><ion-icon name="person-outline"></ion-icon
+										></span>
+										<input
+											type="text"
+											id="username"
+											class="form-control bg-light border border-start-0"
+											placeholder="Digite seu usuário"
+											required
+											autocomplete="username" />
+									</div>
+								</div>
+								<div class="mb-4">
+									<label class="form-label font-weight-bold"
+										>Senha</label
+									>
+									<div class="input-group">
+										<span class="input-group-text bg-light border border-end-0"
+											><ion-icon
+												name="lock-closed-outline"></ion-icon
+										></span>
+										<input
+											type="password"
+											id="password"
+											class="form-control bg-light border border-start-0"
+											placeholder="Digite sua senha"
+											required
+											autocomplete="current-password" />
+									</div>
+								</div>
+								<button
+									type="submit"
+									class="btn btn-action w-100 py-3 d-flex align-items-center justify-content-center gap-2">
+									<ion-icon name="log-in-outline"></ion-icon>
+									ENTRAR NO SISTEMA
+								</button>
+							</form>
 						</div>
-						<button
-							type="submit"
-							class="btn btn-primary w-100 py-3 shadow-sm">
-							ENTRAR NO SISTEMA
-						</button>
-					</form>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -96,7 +128,16 @@
 			<!-- Top Navbar -->
 			<header class="admin-navbar">
 				<div class="d-flex align-items-center gap-3">
-					<span class="navbar-brand-admin">Atacadão Admin</span>
+					<a href="../../index.html" class="brand-lockup" title="Ir para a Página Inicial">
+						<img
+							src="../assets/fav-Icon.webp"
+							alt="Atacadão Logo"
+							class="brand-logo-img" />
+						<div class="brand-text-group">
+							<span class="brand-text-main">ATACADÃO</span>
+							<span class="brand-text-sub">Painel Admin</span>
+						</div>
+					</a>
 				</div>
 				<div class="d-flex align-items-center gap-3">
 					<div
@@ -155,12 +196,11 @@
 					</div>
 
 					<div class="sidebar-footer">
-						<button
-							class="btn btn-action w-100 py-2 d-flex align-items-center justify-content-center gap-2"
-							disabled>
-							<ion-icon name="logo-tux"></ion-icon>
-							Atacadão
-						</button>
+						<a href="../../index.html"
+							class="btn btn-outline-success w-100 py-2 d-flex align-items-center justify-content-center gap-2 text-decoration-none small">
+							<ion-icon name="home-outline"></ion-icon>
+							Ir para o Início
+						</a>
 					</div>
 				</nav>
 
@@ -233,7 +273,7 @@
 												arquivo .CSV
 											</h5>
 											<p class="text-muted small">
-												Tamanho máximo: 10MB
+												Tamanho recomendado: até 20MB
 											</p>
 											<input
 												type="file"
@@ -300,10 +340,10 @@
 									<div
 										class="mt-4 p-3 bg-white rounded border small">
 										<ion-icon
-											name="warning-outline"
-											class="text-warning"></ion-icon>
-										O arquivo deve ser CSV delimitado por
-										<strong>ponto e vírgula (;)</strong>.
+											name="checkmark-circle-outline"
+											class="text-success"></ion-icon>
+										Suporta delimitadores em
+										<strong>ponto e vírgulas (;)</strong> ou <strong>vírgulas (,)</strong>.
 									</div>
 								</div>
 							</div>

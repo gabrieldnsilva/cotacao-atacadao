@@ -19,10 +19,59 @@
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Inter', 'Montserrat', sans-serif;
     background-color: var(--bg-page);
     color: var(--text-main);
     min-height: 100vh;
+}
+
+/* 🏷️ Unified Atacadão Brand Lockup */
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    user-select: none;
+}
+
+.brand-lockup:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+.brand-logo-img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+    transition: transform 0.3s ease;
+}
+
+.brand-lockup:hover .brand-logo-img {
+    transform: scale(1.05) rotate(-3deg);
+}
+
+.brand-text-group {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.brand-text-main {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    color: #db7612;
+    letter-spacing: -0.5px;
+}
+
+.brand-text-sub {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #27ae60;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 /* 🟢 Navbar Institutional */

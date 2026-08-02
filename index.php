@@ -65,6 +65,7 @@ if ($uri === '' || $uri === false) {
 }
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$cleanUri = rtrim($uri, '/');
 
 // --- 1. Static Asset Handling (CSS, JS, WebP, PNG, SVG, etc.) ---
 $relativeUri = $uri;
@@ -103,7 +104,7 @@ if ($relativeUri !== '/' && $relativeUri !== '' && file_exists($staticFile) && !
 }
 
 // --- 2. API Routing (/api/*) ---
-if (str_starts_with($uri, '/api/')) {
+if (str_starts_with($cleanUri, '/api')) {
     header("Content-Type: application/json; charset=UTF-8");
 
     // Initialize Core Dependencies
@@ -113,7 +114,7 @@ if (str_starts_with($uri, '/api/')) {
     $catalogModel = new CatalogModel($db);
 
     // Health Check
-    if ($method === 'GET' && $uri === '/api/health') {
+    if ($method === 'GET' && ($cleanUri === '/api/health' || $cleanUri === '/api')) {
         echo json_encode([
             "status" => "ok",
             "timestamp" => date("Y-m-d H:i:s")
@@ -124,17 +125,17 @@ if (str_starts_with($uri, '/api/')) {
     // Authentication Routes
     $authController = new AuthController($authService);
 
-    if ($method === 'POST' && $uri === '/api/login') {
+    if ($method === 'POST' && $cleanUri === '/api/login') {
         $authController->login();
         exit();
     }
 
-    if ($method === 'POST' && $uri === '/api/logout') {
+    if ($method === 'POST' && $cleanUri === '/api/logout') {
         $authController->logout();
         exit();
     }
 
-    if ($method === 'GET' && $uri === '/api/auth/status') {
+    if ($method === 'GET' && $cleanUri === '/api/auth/status') {
         $authController->status();
         exit();
     }
@@ -142,17 +143,17 @@ if (str_starts_with($uri, '/api/')) {
     // Catalog Routes
     $catalogController = new CatalogController($csvService, $authService, $catalogModel);
 
-    if ($method === 'GET' && $uri === '/api/catalog') {
+    if ($method === 'GET' && $cleanUri === '/api/catalog') {
         $catalogController->search();
         exit();
     }
 
-    if ($method === 'GET' && $uri === '/api/catalog/stats') {
+    if ($method === 'GET' && $cleanUri === '/api/catalog/stats') {
         $catalogController->stats();
         exit();
     }
 
-    if ($method === 'POST' && $uri === '/api/catalog/upload') {
+    if ($method === 'POST' && $cleanUri === '/api/catalog/upload') {
         $catalogController->upload();
         exit();
     }
@@ -164,8 +165,6 @@ if (str_starts_with($uri, '/api/')) {
 }
 
 // --- 3. Frontend Pages Routing ---
-
-$cleanUri = rtrim($uri, '/');
 
 // Landing Page (Homepage)
 if (in_array($cleanUri, ['', '/index.html', '/index.php', '/frontend', '/frontend/index.html'], true)) {

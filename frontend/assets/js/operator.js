@@ -22,7 +22,7 @@ $(document).ready(function () {
 
 		searchTimeout = setTimeout(() => {
 			$.get(
-				`../../api/catalog?search=${encodeURIComponent(query)}`,
+				`../../api/catalog/?search=${encodeURIComponent(query)}`,
 				function (products) {
 					renderSearchResults(products);
 					$("#product-search").attr(

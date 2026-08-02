@@ -7,7 +7,7 @@ $(document).ready(function () {
 
     // --- Authentication ---
     function checkAuthStatus() {
-        $.get('../../api/auth/status', function (res) {
+        $.get('../../api/auth/status/', function (res) {
             if (res && typeof res === 'object' && res.logged_in === true) {
                 showDashboard();
             } else {
@@ -33,7 +33,7 @@ $(document).ready(function () {
     }
 
     function loadDashboardStats() {
-        $.get('../../api/catalog/stats', function (res) {
+        $.get('../../api/catalog/stats/', function (res) {
             if (!res || typeof res.total === 'undefined') {
                 console.warn("[STATS] Invalid stats response received:", res);
                 return;
@@ -64,7 +64,7 @@ $(document).ready(function () {
         const password = $('#password').val();
 
         $.ajax({
-            url: '../../api/login',
+            url: '../../api/login/',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify({ username, password }),
@@ -105,7 +105,7 @@ $(document).ready(function () {
     });
 
     $('#logout-btn').on('click', function () {
-        $.post('../../api/logout', function () {
+        $.post('../../api/logout/', function () {
             showLogin();
         }).fail(function () {
             showLogin();
@@ -133,7 +133,7 @@ $(document).ready(function () {
         $('#loading').css('display', 'flex');
 
         $.ajax({
-            url: '../../api/catalog/upload',
+            url: '../../api/catalog/upload/',
             type: 'POST',
             data: formData,
             processData: false,

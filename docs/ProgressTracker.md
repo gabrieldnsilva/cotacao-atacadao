@@ -32,6 +32,7 @@
 ## 📝 Log de Alterações Recentes
 
 ### 2026-08-02
+- **Fix (Production Routing):** Ajustadas as chamadas de API no `admin.js` e `operator.js` para incluir barra final (`../../api/login/`, `../../api/auth/status/`, `../../api/catalog/upload/`, etc.). Isso força o Apache sem `mod_rewrite` a executar diretamente os arquivos `index.php` físicos das pastas da API, eliminando o fallback 200 OK com HTML que causava o falso positivo no login.
 - **Docs (Plan):** Criado o plano detalhado de estabilização do contrato Frontend x API (`docs/plano_estabilizacao_producao.md`) cobrindo as 4 etapas de execução, critérios de aceite, diagnóstico de bypass no login e instruções de captura de logs do PHP em tempo real (`tail -f /var/log/apache2/error.log`).
 
 ### 2026-08-01

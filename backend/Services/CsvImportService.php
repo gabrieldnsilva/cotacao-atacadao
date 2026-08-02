@@ -17,7 +17,36 @@ class CsvImportService {
     }
 
     /**
-     * Import catalog data from a CSV file.
+     * Detect CSV delimiter by inspecting the header line.
+     *
+     * @param string $filePath
+     * @return string Delimiter character (';', ',', or "\t")
+     */
+    private function detectDelimiter(string $filePath): string {
+        $handle = fopen($filePath, 'r');
+        if (!$handle) return ';';
+
+        $firstLine = fgets($handle);
+        fclose($handle);
+
+        if (!$firstLine) return ';';
+
+        $semicolons = substr_count($firstLine, ';');
+        $commas = substr_count($firstLine, ',');
+        $tabs = substr_count($firstLine, "\t");
+
+        if ($commas > $semicolons && $commas > $tabs) {
+            return ',';
+        }
+        if ($tabs > $semicolons && $tabs > $commas) {
+            return "\t";
+        }
+
+        return ';';
+    }
+
+    /**
+     * Import catalog data from a CSV file with automatic delimiter detection.
      *
      * @param string $filePath
      * @return array
@@ -27,16 +56,18 @@ class CsvImportService {
             return ['success' => false, 'message' => 'Arquivo físico não encontrado no servidor.'];
         }
 
+        $delimiter = $this->detectDelimiter($filePath);
+
         $handle = fopen($filePath, 'r');
         if (!$handle) {
             return ['success' => false, 'message' => 'Não foi possível abrir o arquivo para leitura.'];
         }
 
         // Read header
-        $header = fgetcsv($handle, 0, ';', '"', '\\');
+        $header = fgetcsv($handle, 0, $delimiter, '"', '\\');
         if (!$header) {
             fclose($handle);
-            return ['success' => false, 'message' => 'O arquivo CSV está vazio ou o delimitador (;) não foi reconhecido.'];
+            return ['success' => false, 'message' => 'O arquivo CSV está vazio ou o delimitador não foi reconhecido.'];
         }
 
         // Map column names to indices
@@ -54,7 +85,8 @@ class CsvImportService {
                     'message' => "Coluna obrigatória ausente no CSV: $col",
                     'debug' => [
                         'received_headers' => $header,
-                        'required_column' => $col
+                        'required_column' => $col,
+                        'detected_delimiter' => $delimiter
                     ]
                 ];
             }
@@ -71,7 +103,7 @@ class CsvImportService {
 
             $count = 0;
             $lineNumber = 1;
-            while (($row = fgetcsv($handle, 0, ';', '"', '\\')) !== false) {
+            while (($row = fgetcsv($handle, 0, $delimiter, '"', '\\')) !== false) {
                 $lineNumber++;
                 // Skip if the row doesn't have enough columns or is empty
                 if (count($row) < count($colMap)) continue;
@@ -98,7 +130,7 @@ class CsvImportService {
             $this->db->commit();
             fclose($handle);
 
-            return ['success' => true, 'count' => $count];
+            return ['success' => true, 'count' => $count, 'delimiter' => $delimiter];
         } catch (Exception $e) {
             if ($this->db->inTransaction()) {
                 $this->db->rollBack();

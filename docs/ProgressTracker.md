@@ -32,6 +32,7 @@
 ## 📝 Log de Alterações Recentes
 
 ### 2026-08-02
+- **Feature (CSV Auto-Delimiter):** Implementada a detecção automática de delimitador (`;`, `,`, `\t`) no `CsvImportService.php`. O serviço agora lê a primeira linha do arquivo e identifica se as colunas estão separadas por ponto e vírgula, vírgula ou tabulação, permitindo importar arquivos CSV sem necessidade de edição prévia pelos operadores ou equipe de TI.
 - **Fix (Critical Router Bug):** Corrigido o cálculo de `basePath` no `index.php` para ignorar subdiretórios `/api/*` no `SCRIPT_NAME`. Isso impedia que chamadas para `api/login/index.php` tivessem seu caminho zerado para `'/'` (o que fazia o servidor retornar o HTML da Homepage com status 200). A API agora valida o login no MariaDB e retorna HTTP 401 JSON para senhas incorretas e HTTP 200 JSON para senhas corretas.
 - **Fix (Production Routing):** Ajustadas as chamadas de API no `admin.js` e `operator.js` para incluir barra final (`../../api/login/`, `../../api/auth/status/`, `../../api/catalog/upload/`, etc.).
 - **Docs (Plan):** Criado o plano detalhado de estabilização do contrato Frontend x API (`docs/plano_estabilizacao_producao.md`) cobrindo as 4 etapas de execução, critérios de aceite, diagnóstico de bypass no login e instruções de captura de logs do PHP em tempo real (`tail -f /var/log/apache2/error.log`).

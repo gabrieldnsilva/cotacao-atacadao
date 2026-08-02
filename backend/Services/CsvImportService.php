@@ -33,7 +33,7 @@ class CsvImportService {
         }
 
         // Read header
-        $header = fgetcsv($handle, 0, ';');
+        $header = fgetcsv($handle, 0, ';', '"', '\\');
         if (!$header) {
             fclose($handle);
             return ['success' => false, 'message' => 'O arquivo CSV está vazio ou o delimitador (;) não foi reconhecido.'];
@@ -71,7 +71,7 @@ class CsvImportService {
 
             $count = 0;
             $lineNumber = 1;
-            while (($row = fgetcsv($handle, 0, ';')) !== false) {
+            while (($row = fgetcsv($handle, 0, ';', '"', '\\')) !== false) {
                 $lineNumber++;
                 // Skip if the row doesn't have enough columns or is empty
                 if (count($row) < count($colMap)) continue;

@@ -49,9 +49,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit();
 }
 
-// Dynamic Base Path Detection (works in root '/' or subfolders like '/cotacao-atacadao/')
-$scriptDir = dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php');
-$basePath = ($scriptDir === '/' || $scriptDir === '\\') ? '' : rtrim(str_replace('\\', '/', $scriptDir), '/');
+// Dynamic Base Path Detection (ignoring /api/* subfolders in SCRIPT_NAME)
+$scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+if (($apiPos = strpos($scriptDir, '/api')) !== false) {
+    $scriptDir = substr($scriptDir, 0, $apiPos);
+}
+$basePath = ($scriptDir === '/' || $scriptDir === '') ? '' : rtrim($scriptDir, '/');
 
 $rawUri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 

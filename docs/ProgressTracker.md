@@ -31,7 +31,11 @@
 
 ## 📝 Log de Alterações Recentes
 
+### 2026-08-02
+- **Docs (Plan):** Criado o plano detalhado de estabilização do contrato Frontend x API (`docs/plano_estabilizacao_producao.md`) cobrindo as 4 etapas de execução, critérios de aceite, diagnóstico de bypass no login e instruções de captura de logs do PHP em tempo real (`tail -f /var/log/apache2/error.log`).
+
 ### 2026-08-01
+- **Docs (Diagnosis):** Criado o documento de diagnóstico técnico para importação de CSV e erro "undefined itens" (`docs/diagnostico_importacao_csv.md`). Identificadas as causas raiz: estouro de buffer por avisos `Deprecated` do `fgetcsv()` no PHP 8.1+ e limite `upload_max_filesize`.
 - **Docs (Deploy):** Criado o guia completo de deploy em produção para Apache 2 (`docs/deploy_apache_producao.md`) com diagnóstico das causas do 404 e instruções de configuração para `mod_rewrite` e `AllowOverride All`.
 - **Fix (Routing & BasePath):** Implementada detecção dinâmica de `basePath` no `index.php` para suporte nativo a subdiretórios em produção (`/cotacao-atacadao/`) sem impactar o ambiente local (`php -S`).
 - **Fix (Routing):** Reestruturação do Front Controller (`index.php`) para isolar o cabeçalho `Content-Type: application/json` exclusivamente para rotas `/api/*`.

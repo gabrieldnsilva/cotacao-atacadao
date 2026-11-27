@@ -8,7 +8,7 @@
 
 		<!-- Fonts -->
 		<link
-			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
 			rel="stylesheet" />
 
 		<!-- Icons -->
@@ -30,15 +30,13 @@
 		<link rel="stylesheet" href="../assets/css/admin.css" />
 	</head>
 	<body class="admin-page">
-		<div class="loading-overlay" id="loading">
-			<div class="spinner-border text-success" role="status">
-				<span class="visually-hidden">Processando...</span>
-			</div>
+		<div class="loading-overlay" id="loading" role="status" aria-live="polite">
+			<div class="spinner-border text-success" aria-hidden="true"></div>
+			<span class="fw-semibold text-secondary small">Importando catálogo para o banco...</span>
 		</div>
 
 		<!-- Login Section -->
 		<div id="login-section">
-			<!-- Top Header Bar on Login -->
 			<header class="login-header">
 				<a href="../../index.html" class="brand-lockup" title="Voltar para a Página Inicial">
 					<img
@@ -64,25 +62,28 @@
 								<img
 									src="../assets/fav-Icon.webp"
 									alt="Atacadão Logo"
-									class="brand-logo-img" style="width: 48px; height: 48px;" />
+									class="brand-logo-img"
+									style="width: 48px; height: 48px" />
 								<div class="brand-text-group text-start">
-									<span class="brand-text-main" style="font-size: 1.5rem;">ATACADÃO</span>
+									<span class="brand-text-main" style="font-size: 1.5rem">ATACADÃO</span>
 									<span class="brand-text-sub">Portal de Gestão</span>
 								</div>
 							</a>
-							<p class="text-muted mb-0 small">Acesse com suas credenciais administrativas</p>
+							<p class="text-muted mb-0 small">
+								Acesse com suas credenciais administrativas
+							</p>
 						</div>
 
 						<div class="login-card-body">
 							<form id="login-form">
 								<div class="mb-3">
-									<label class="form-label font-weight-bold"
-										>Usuário</label
-									>
+									<label for="username" class="form-label fw-bold small text-uppercase">
+										Usuário
+									</label>
 									<div class="input-group">
-										<span class="input-group-text bg-light border border-end-0"
-											><ion-icon name="person-outline"></ion-icon
-										></span>
+										<span class="input-group-text bg-light border border-end-0">
+											<ion-icon name="person-outline"></ion-icon>
+										</span>
 										<input
 											type="text"
 											id="username"
@@ -93,28 +94,36 @@
 									</div>
 								</div>
 								<div class="mb-4">
-									<label class="form-label font-weight-bold"
-										>Senha</label
-									>
+									<label for="password" class="form-label fw-bold small text-uppercase">
+										Senha
+									</label>
 									<div class="input-group">
-										<span class="input-group-text bg-light border border-end-0"
-											><ion-icon
-												name="lock-closed-outline"></ion-icon
-										></span>
+										<span class="input-group-text bg-light border border-end-0">
+											<ion-icon name="lock-closed-outline"></ion-icon>
+										</span>
 										<input
 											type="password"
 											id="password"
-											class="form-control bg-light border border-start-0"
+											class="form-control bg-light border border-start-0 border-end-0"
 											placeholder="Digite sua senha"
 											required
 											autocomplete="current-password" />
+										<button
+											type="button"
+											id="toggle-password"
+											class="btn btn-toggle-password border border-start-0"
+											aria-label="Mostrar ou ocultar senha"
+											title="Mostrar senha">
+											<ion-icon name="eye-outline"></ion-icon>
+										</button>
 									</div>
 								</div>
 								<button
 									type="submit"
+									id="login-submit-btn"
 									class="btn btn-action w-100 py-3 d-flex align-items-center justify-content-center gap-2">
 									<ion-icon name="log-in-outline"></ion-icon>
-									ENTRAR NO SISTEMA
+									<span>ENTRAR NO SISTEMA</span>
 								</button>
 							</form>
 						</div>
@@ -139,34 +148,31 @@
 						</div>
 					</a>
 				</div>
-				<div class="d-flex align-items-center gap-3">
-					<div
-						class="d-flex align-items-center gap-2 bg-light px-3 py-1.5 rounded-pill border border-success border-opacity-25 shadow-sm text-sm">
-						<span
-							class="w-2 h-2 rounded-circle bg-success d-inline-block animate-pulse"></span>
-						<span
-							class="font-medium text-success"
-							style="font-size: 0.85rem"
-							>Sistema Operante</span
-						>
+				<div class="d-flex align-items-center gap-2 gap-md-3">
+					<div class="status-pill" title="Serviço ativo">
+						<span class="status-dot" aria-hidden="true"></span>
+						<span class="status-pill-text">Sistema Operante</span>
 					</div>
+					<a href="../../index.html" class="btn-back-home d-md-none" title="Voltar ao Início">
+						<ion-icon name="home-outline"></ion-icon>
+						<span>Início</span>
+					</a>
 					<button
+						type="button"
 						id="logout-btn"
-						class="btn btn-link text-danger d-flex align-items-center gap-1 text-decoration-none font-weight-bold">
+						class="btn btn-link text-danger d-flex align-items-center gap-1 text-decoration-none fw-bold">
 						<ion-icon name="log-out-outline"></ion-icon>
-						Sair
+						<span>Sair</span>
 					</button>
 				</div>
 			</header>
 
 			<div class="dashboard-wrapper">
 				<!-- Sidebar -->
-				<nav class="admin-sidebar">
+				<aside class="admin-sidebar" aria-label="Navegação Administrativa">
 					<div class="sidebar-profile">
 						<div class="profile-img">
-							<ion-icon
-								name="person-circle-outline"
-								class="w-100 h-100 object-cover"></ion-icon>
+							<ion-icon name="person-circle-outline"></ion-icon>
 						</div>
 						<div class="profile-info">
 							<div class="profile-name">Administrador</div>
@@ -174,48 +180,35 @@
 						</div>
 					</div>
 
-					<div class="sidebar-nav">
+					<nav class="sidebar-nav">
 						<a href="#" class="nav-link-admin active">
 							<ion-icon name="cloud-upload-outline"></ion-icon>
 							<span>Upload de Catálogo</span>
 						</a>
-						<!-- Temporariamente Desativado -->
-						<a href="#" class="nav-link-admin" hidden>
-							<ion-icon name="list-outline"></ion-icon>
-							<span>Ver Catálogo</span>
+						<a href="../operador/index.html" class="nav-link-admin">
+							<ion-icon name="calculator-outline"></ion-icon>
+							<span>Módulo Operador</span>
 						</a>
-						<!-- Temporariamente Desativado -->
-						<a href="#" class="nav-link-admin" hidden>
-							<ion-icon name="stats-chart-outline"></ion-icon>
-							<span>Relatórios</span>
-						</a>
-						<a href="#" class="nav-link-admin" hidden>
-							<ion-icon name="settings-outline"></ion-icon>
-							<span>Configurações</span>
-						</a>
-					</div>
+					</nav>
 
 					<div class="sidebar-footer">
-						<a href="../../index.html"
-							class="btn btn-outline-success w-100 py-2 d-flex align-items-center justify-content-center gap-2 text-decoration-none small">
+						<a
+							href="../../index.html"
+							class="btn btn-outline-primary w-100 py-2 d-flex align-items-center justify-content-center gap-2 text-decoration-none small">
 							<ion-icon name="home-outline"></ion-icon>
-							Ir para o Início
+							<span>Ir para o Início</span>
 						</a>
 					</div>
-				</nav>
+				</aside>
 
 				<!-- Main Content -->
 				<main class="admin-main">
 					<div class="admin-content-inner">
-						<div
-							class="d-flex justify-content-between align-items-end mb-5 border-bottom pb-4">
+						<div class="d-flex justify-content-between align-items-end mb-4 border-bottom pb-3">
 							<div>
-								<h2 class="font-weight-black text-dark mb-1">
-									Gestão de Catálogo
-								</h2>
-								<p class="text-muted mb-0">
-									Importe e atualize o banco de dados de
-									produtos.
+								<h1 class="h3 admin-page-heading mb-1">Gestão de Catálogo</h1>
+								<p class="text-muted mb-0 small">
+									Importe e atualize o banco de dados de produtos para os operadores.
 								</p>
 							</div>
 						</div>
@@ -224,17 +217,15 @@
 						<div class="stats-grid">
 							<div class="stat-card">
 								<div class="stat-label">Total de Itens</div>
-								<div class="stat-value" id="stat-total-items">
-									0
-								</div>
+								<div class="stat-value tabular-nums" id="stat-total-items">0</div>
 							</div>
-							<div class="stat-card">
+							<div class="stat-card" id="stat-last-update-card">
 								<div class="stat-label">Última Atualização</div>
-								<div
-									class="stat-value"
-									style="font-size: 1.1rem"
-									id="stat-last-update">
+								<div class="stat-value stat-value-date tabular-nums" id="stat-last-update">
 									Nunca
+								</div>
+								<div class="stat-hint" id="stat-last-update-hint">
+									Aguardando consulta...
 								</div>
 							</div>
 							<div class="stat-card info">
@@ -250,44 +241,51 @@
 							</div>
 						</div>
 
-						<div class="row">
+						<div class="row g-4">
 							<!-- Upload Section -->
 							<div class="col-lg-8">
-								<div class="card p-4 h-100 border-0 shadow-sm">
-									<h4 class="mb-4">Importação de Dados</h4>
+								<div class="card admin-card h-100 mb-0">
+									<h2 class="h5 fw-bold mb-3">Importação de Dados (.CSV)</h2>
 									<form id="upload-form">
 										<div
-											class="upload-area mb-4"
-											onclick="
-												document
-													.getElementById(
-														'catalog_csv',
-													)
-													.click()
-											">
+											id="upload-dropzone"
+											class="upload-area mb-3"
+											role="button"
+											tabindex="0"
+											aria-label="Selecionar ou arrastar arquivo CSV para importação">
 											<ion-icon
 												name="cloud-upload"
 												class="upload-icon"></ion-icon>
-											<h5 id="file-name" class="mb-2">
-												Clique aqui para selecionar o
-												arquivo .CSV
-											</h5>
-											<p class="text-muted small">
-												Tamanho recomendado: até 20MB
+											<h3 class="h6 fw-bold mb-1" id="file-name">
+												Clique ou arraste o arquivo .CSV aqui
+											</h3>
+											<p class="text-muted small mb-0">
+												Substituição atômica do catálogo · Tamanho recomendado: até 20MB
 											</p>
 											<input
 												type="file"
 												id="catalog_csv"
 												name="catalog_csv"
-												accept=".csv"
+												accept=".csv,text/csv"
 												style="display: none" />
 										</div>
+
+										<div class="selected-file-meta" id="selected-file-meta">
+											<span id="selected-file-summary" class="tabular-nums"></span>
+											<button
+												type="button"
+												id="clear-file-btn"
+												class="btn btn-sm btn-outline-danger py-0 px-2">
+												Remover arquivo
+											</button>
+										</div>
+
 										<button
 											type="submit"
+											id="upload-submit-btn"
 											class="btn btn-action btn-lg w-100 py-3 d-flex align-items-center justify-content-center gap-2">
-											<ion-icon
-												name="play-outline"></ion-icon>
-											INICIAR IMPORTAÇÃO
+											<ion-icon name="play-outline"></ion-icon>
+											<span>INICIAR IMPORTAÇÃO</span>
 										</button>
 									</form>
 								</div>
@@ -295,56 +293,52 @@
 
 							<!-- Requirements Section -->
 							<div class="col-lg-4">
-								<div
-									class="card p-4 h-100 border-0 shadow-sm bg-light">
-									<h5
-										class="mb-4 d-flex align-items-center gap-2">
+								<div class="card admin-card h-100 mb-0 bg-light">
+									<h2 class="h5 fw-bold mb-3 d-flex align-items-center gap-2">
 										<ion-icon
 											name="information-circle"
 											class="text-info"></ion-icon>
-										Colunas Obrigatórias
-									</h5>
-									<ul class="list-unstyled mb-0">
-										<li
-											class="d-flex justify-content-between py-2 border-bottom">
+										<span>7 Colunas Obrigatórias</span>
+									</h2>
+									<ul class="list-unstyled mb-0 small">
+										<li class="d-flex justify-content-between py-2 border-bottom">
 											<strong>MERC</strong>
-											<span class="text-muted"
-												>Cód. Interno</span
-											>
+											<span class="text-muted">Cód. Interno</span>
 										</li>
-										<li
-											class="d-flex justify-content-between py-2 border-bottom">
+										<li class="d-flex justify-content-between py-2 border-bottom">
 											<strong>DIGITO</strong>
-											<span class="text-muted"
-												>Verificador</span
-											>
+											<span class="text-muted">Verificador</span>
 										</li>
-										<li
-											class="d-flex justify-content-between py-2 border-bottom">
+										<li class="d-flex justify-content-between py-2 border-bottom">
 											<strong>DESCRICAO</strong>
-											<span class="text-muted">Nome</span>
+											<span class="text-muted">Nome do Item</span>
 										</li>
-										<li
-											class="d-flex justify-content-between py-2 border-bottom">
+										<li class="d-flex justify-content-between py-2 border-bottom">
 											<strong>EMBALAGEM</strong>
-											<span class="text-muted">Tipo</span>
+											<span class="text-muted">Tipo / Unid.</span>
 										</li>
-										<li
-											class="d-flex justify-content-between py-2">
+										<li class="d-flex justify-content-between py-2 border-bottom">
+											<strong>ESTOQ EMB1</strong>
+											<span class="text-muted">Estoque Emb. 1</span>
+										</li>
+										<li class="d-flex justify-content-between py-2 border-bottom">
+											<strong>ESTOQ EMB9</strong>
+											<span class="text-muted">Estoque Emb. 9</span>
+										</li>
+										<li class="d-flex justify-content-between py-2">
 											<strong>PRECO VENDA</strong>
-											<span class="text-muted"
-												>Valor R$</span
-											>
+											<span class="text-muted">Valor R$</span>
 										</li>
 									</ul>
-									<div
-										class="mt-4 p-3 bg-white rounded border small">
+									<p class="mt-3 pt-3 border-top text-muted small mb-0 d-flex align-items-start gap-2">
 										<ion-icon
 											name="checkmark-circle-outline"
-											class="text-success"></ion-icon>
-										Suporta delimitadores em
-										<strong>ponto e vírgulas (;)</strong> ou <strong>vírgulas (,)</strong>.
-									</div>
+											class="text-success flex-shrink-0 mt-1"></ion-icon>
+										<span>
+											Suporta delimitadores em <strong>ponto e vírgula (;)</strong>,
+											<strong>vírgula (,)</strong> ou <strong>TAB</strong>.
+										</span>
+									</p>
 								</div>
 							</div>
 						</div>

@@ -1,154 +1,288 @@
-/* 🎨 Atacadão Online - Global Design Tokens & Base Styles */
+/* Atacadão Online - Global Design Tokens & Base Styles */
 
 :root {
-    /* Brand Colors */
-    --brand-primary: #27ae60;
-    --brand-secondary: #db7612;
-    
-    /* Background & Surfaces */
-    --bg-page: #f0f4f8;
-    --bg-surface: #ffffff;
-    
-    /* Typography Colors */
-    --text-main: #2c3e50;
-    --text-muted: #6c757d;
+	/* Brand Colors */
+	--primary-deep: #006d37;
+	--brand-primary: #27ae60;
+	--brand-primary-hover: #219150;
+	--brand-secondary: #db7612;
+	--brand-secondary-dark: #c66a0f;
+	--brand-secondary-light: #ff9233;
 
-    /* Base Layout */
-    --border-radius-base: 8px;
-    --shadow-base: 0 6px 18px rgba(0, 0, 0, 0.08);
+	/* Background & Surfaces */
+	--bg-page: #f0f4f8;
+	--bg-surface: #ffffff;
+	--bg-surface-subtle: #f8fafc;
+	--bg-surface-mint: #f4fbf1;
+	--bg-surface-mint-strong: #ecfdf5;
+
+	/* Typography Colors */
+	--text-main: #2c3e50;
+	--text-secondary: #475569;
+	--text-muted: #64748b;
+
+	/* Borders & Dividers */
+	--border-subtle: #e2e8f0;
+	--border-card: rgba(0, 0, 0, 0.06);
+
+	/* Semantic Status Colors */
+	--status-success: #157347;
+	--status-info: #0dcaf0;
+	--status-warning: #b45309;
+	--status-danger: #dc3545;
+	--total-bg: #fef08a;
+
+	/* Radius Scale */
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--border-radius-base: 8px;
+	--radius-lg: 12px;
+	--radius-xl: 16px;
+	--radius-full: 999px;
+
+	/* Elevation & Focus */
+	--shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.05);
+	--shadow-base: 0 6px 18px rgba(0, 0, 0, 0.08);
+	--shadow-elevated: 0 20px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+	--shadow-action: 0 4px 12px rgba(219, 118, 18, 0.3);
+	--focus-ring: 0 0 0 3px rgba(39, 174, 96, 0.2);
+}
+
+/* Browser Surface Craft */
+::selection {
+	background-color: rgba(39, 174, 96, 0.18);
+	color: var(--primary-deep);
+}
+
+input,
+textarea {
+	caret-color: var(--brand-primary);
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--bg-surface-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: #94a3b8;
 }
 
 body {
-    font-family: 'Inter', 'Montserrat', sans-serif;
-    background-color: var(--bg-page);
-    color: var(--text-main);
-    min-height: 100vh;
+	font-family: "Inter", "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+	background-color: var(--bg-page);
+	color: var(--text-main);
+	min-height: 100vh;
+	-webkit-font-smoothing: antialiased;
 }
 
-/* 🏷️ Unified Atacadão Brand Lockup */
+:focus-visible {
+	outline: 2px solid var(--primary-deep);
+	outline-offset: 2px;
+}
+
+/* Numeric & Typography Utilities */
+.tabular-nums {
+	font-variant-numeric: tabular-nums;
+}
+
+.fw-black {
+	font-weight: 800;
+}
+
+.text-xs {
+	font-size: 0.75rem;
+}
+
+/* Unified Atacadão Brand Lockup */
 .brand-lockup {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    text-decoration: none !important;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-    user-select: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	text-decoration: none !important;
+	transition: transform 0.2s ease, opacity 0.2s ease;
+	user-select: none;
 }
 
 .brand-lockup:hover {
-    transform: translateY(-1px);
-    opacity: 0.95;
+	transform: translateY(-1px);
+	opacity: 0.95;
 }
 
 .brand-logo-img {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
-    transition: transform 0.3s ease;
+	width: 38px;
+	height: 38px;
+	object-fit: contain;
+	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+	transition: transform 0.25s ease;
+	flex-shrink: 0;
 }
 
 .brand-lockup:hover .brand-logo-img {
-    transform: scale(1.05) rotate(-3deg);
+	transform: scale(1.05) rotate(-3deg);
 }
 
 .brand-text-group {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
+	display: flex;
+	flex-direction: column;
+	line-height: 1.1;
 }
 
 .brand-text-main {
-    font-family: 'Inter', sans-serif;
-    font-weight: 900;
-    font-size: 1.25rem;
-    color: #db7612;
-    letter-spacing: -0.5px;
+	font-family: "Inter", sans-serif;
+	font-weight: 900;
+	font-size: 1.25rem;
+	color: var(--brand-secondary);
+	letter-spacing: -0.5px;
 }
 
 .brand-text-sub {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #27ae60;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--primary-deep);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
 }
 
-/* 🟢 Navbar Institutional */
+/* Pill Navigation Link (Shared across Admin & Operador) */
+.btn-back-home {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	color: var(--text-secondary);
+	font-weight: 600;
+	font-size: 0.875rem;
+	text-decoration: none;
+	padding: 0.45rem 0.95rem;
+	border-radius: var(--radius-full);
+	background: var(--bg-surface-subtle);
+	border: 1px solid #cbd5e1;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+	white-space: nowrap;
+}
+
+.btn-back-home:hover {
+	color: var(--primary-deep);
+	background: var(--bg-surface-mint-strong);
+	border-color: #86efac;
+	transform: translateY(-1px);
+}
+
+/* Navbar Institutional */
 .navbar {
-    background-color: var(--brand-primary);
-    color: white;
-    padding: 1rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    margin-bottom: 2rem;
+	background-color: var(--brand-primary);
+	color: #ffffff;
+	padding: 1rem;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	margin-bottom: 2rem;
 }
 
 .navbar-brand {
-    font-weight: 700;
-    letter-spacing: 0.5px;
+	font-weight: 700;
+	letter-spacing: 0.5px;
 }
 
-/* 📄 Cards */
+/* Cards */
 .card {
-    background-color: var(--bg-surface);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: var(--shadow-base);
-    border-radius: var(--border-radius-base);
-    margin-bottom: 2rem;
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-card);
+	box-shadow: var(--shadow-base);
+	border-radius: var(--border-radius-base);
+	margin-bottom: 2rem;
 }
 
-/* 🔘 Buttons */
+/* Buttons */
 .btn-primary {
-    background-color: var(--brand-primary);
-    border: none;
-    color: white;
-    font-weight: 600;
-    border-radius: 6px;
-    transition: background-color 0.2s ease-in-out;
+	background-color: var(--brand-primary);
+	border: none;
+	color: #ffffff;
+	font-weight: 600;
+	border-radius: var(--radius-md);
+	transition: background-color 0.2s ease-in-out, transform 0.15s ease;
 }
 
 .btn-primary:hover {
-    background-color: #219150;
-    color: white;
+	background-color: var(--brand-primary-hover);
+	color: #ffffff;
+}
+
+.btn-primary:focus-visible {
+	box-shadow: var(--focus-ring);
 }
 
 .btn-action {
-    background: linear-gradient(90deg, #db7612, #c66a0f);
-    color: white;
-    font-weight: 700;
-    border: none;
-    border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(219, 118, 18, 0.3);
-    transition: opacity 0.2s, box-shadow 0.2s;
+	background: linear-gradient(90deg, #b85e07, #9e4d04);
+	color: #ffffff;
+	font-weight: 700;
+	border: none;
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-action);
+	transition: opacity 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 
-.btn-action:hover {
-    opacity: 0.9;
-    color: white;
-    box-shadow: 0 6px 16px rgba(219, 118, 18, 0.4);
+.btn-action:hover:not(:disabled) {
+	opacity: 0.94;
+	color: #ffffff;
+	box-shadow: 0 6px 16px rgba(219, 118, 18, 0.4);
+	transform: translateY(-1px);
+}
+
+.btn-action:active:not(:disabled) {
+	transform: translateY(0);
+}
+
+.btn-action:disabled,
+.btn-primary:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+	transform: none;
+}
+
+.btn-action:focus-visible {
+	box-shadow: 0 0 0 3px rgba(219, 118, 18, 0.35);
 }
 
 .btn-outline-primary {
-    color: var(--brand-primary);
-    border-color: var(--brand-primary);
-    border-width: 2px;
-    font-weight: 600;
+	color: var(--primary-deep);
+	border-color: var(--brand-primary);
+	border-width: 2px;
+	font-weight: 600;
+	border-radius: var(--radius-md);
 }
 
 .btn-outline-primary:hover {
-    background-color: var(--brand-primary);
-    color: white;
+	background-color: var(--brand-primary);
+	border-color: var(--brand-primary);
+	color: #ffffff;
 }
 
-/* ⚠️ Feedback Alerts (Semantic) */
+/* Semantic Alerts */
 .alert-success {
-    border-left: 4px solid #198754;
+	border-left: 4px solid #198754;
 }
 
 .alert-info {
-    border-left: 4px solid #0dcaf0;
+	border-left: 4px solid #0dcaf0;
 }
 
 .alert-danger {
-    border-left: 4px solid #dc3545;
+	border-left: 4px solid #dc3545;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
 }

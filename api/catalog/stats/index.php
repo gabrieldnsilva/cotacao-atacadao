@@ -1,11 +1,10 @@
 <?php
 /**
- * Standalone API Entrypoint for Catalog Stats
+ * Standalone Public API Entrypoint for Catalog Stats (No session lock)
  */
 error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
 ini_set('display_errors', 0);
 ob_start();
-session_start();
 
 require_once __DIR__ . '/../../../backend/Core/Database.php';
 require_once __DIR__ . '/../../../backend/Services/AuthService.php';
@@ -20,12 +19,19 @@ use App\Models\CatalogModel;
 use App\Controllers\CatalogController;
 
 header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+header("Access-Control-Allow-Methods: GET, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
 header("Content-Type: application/json; charset=UTF-8");
+header("Cache-Control: no-store, no-cache, must-revalidate");
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
     http_response_code(200);
+    exit();
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
+    http_response_code(405);
+    echo json_encode(['error' => 'Método não permitido']);
     exit();
 }
 

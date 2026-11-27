@@ -30,17 +30,34 @@ class CatalogController {
 
         $results = $this->catalogModel->search($query);
         
-        ob_clean();
+        if (ob_get_level() > 0) {
+            ob_clean();
+        }
         echo json_encode($results ?: []);
     }
 
+    /**
+     * Public endpoint: expose catalog summary (total items, last update, freshness) without auth.
+     */
     public function stats() {
         $stats = $this->catalogModel->getStats();
-        
-        ob_clean();
+        $lastUpdate = $stats['last_update'] ?? null;
+        $total = (int)($stats['total'] ?? 0);
+        $isToday = $lastUpdate !== null && !empty($stats['is_today']);
+
+        if (!headers_sent()) {
+            header('Cache-Control: no-store, no-cache, must-revalidate');
+        }
+
+        if (ob_get_level() > 0) {
+            ob_clean();
+        }
+
         echo json_encode([
-            'total' => (int)($stats['total'] ?? 0),
-            'last_update' => $stats['last_update'] ?? 'Nunca',
+            'total' => $total,
+            'last_update' => $lastUpdate ?? 'Nunca',
+            'last_update_iso' => $lastUpdate ? str_replace(' ', 'T', $lastUpdate) : null,
+            'is_today' => $isToday,
             'status' => 'online'
         ]);
     }
@@ -80,7 +97,9 @@ class CatalogController {
 
         $result = $this->csvService->import($file['tmp_name']);
 
-        ob_clean();
+        if (ob_get_level() > 0) {
+            ob_clean();
+        }
         if ($result['success']) {
             echo json_encode($result);
         } else {

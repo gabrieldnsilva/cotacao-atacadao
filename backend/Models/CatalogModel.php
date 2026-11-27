@@ -33,12 +33,18 @@ class CatalogModel {
     }
 
     /**
-     * Get catalog statistics (total items and last update).
+     * Get catalog statistics (total items, last update, and whether it is from today).
      */
     public function getStats(): array {
-        $sql = "SELECT COUNT(*) as total, MAX(updated_at) as last_update FROM catalog";
+        $sql = "SELECT COUNT(*) as total,
+                       MAX(updated_at) as last_update,
+                       CASE
+                           WHEN MAX(updated_at) IS NOT NULL AND DATE(MAX(updated_at)) = CURDATE() THEN 1
+                           ELSE 0
+                       END as is_today
+                FROM catalog";
         $stmt = $this->db->query($sql);
-        return $stmt->fetch();
+        return $stmt->fetch() ?: ['total' => 0, 'last_update' => null, 'is_today' => 0];
     }
 
     /**

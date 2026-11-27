@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-11T08:46:20-03:00",
+  "title": "Design System: Atacadão Operational Design System",
+  "extensions": {
+    "colorMeta": {
+      "primary-deep": {
+        "role": "primary",
+        "displayName": "Verde Florestal Institucional",
+        "canonical": "#006d37",
+        "tonalRamp": [
+          "#002812",
+          "#004521",
+          "#006d37",
+          "#00924b",
+          "#27ae60",
+          "#52d385",
+          "#a7f3d0",
+          "#f4fbf1"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Verde Esmeralda Operacional",
+        "canonical": "#27ae60",
+        "tonalRamp": [
+          "#0b4623",
+          "#156936",
+          "#1f8e4a",
+          "#27ae60",
+          "#41c97a",
+          "#6fe29e",
+          "#b2f4cc",
+          "#ecfdf5"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Laranja Atacadão Ação",
+        "canonical": "#db7612",
+        "tonalRamp": [
+          "#5c2e00",
+          "#874400",
+          "#b35d09",
+          "#db7612",
+          "#f58d2a",
+          "#ffa952",
+          "#ffcf96",
+          "#fff3e6"
+        ]
+      },
+      "neutral-bg": {
+        "role": "neutral",
+        "displayName": "Cinza Ardósia Fundo",
+        "canonical": "#f0f4f8",
+        "tonalRamp": [
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0",
+          "#f0f4f8"
+        ]
+      },
+      "neutral-surface": {
+        "role": "neutral",
+        "displayName": "Branco Puro Superfície",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#475569",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f1f5f9",
+          "#f8fafc",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Hero",
+        "purpose": "Chamadas de grande escala e recepção institucional."
+      },
+      "headline": {
+        "displayName": "Section Headline",
+        "purpose": "Cabeçalhos de seções e módulos principais."
+      },
+      "title": {
+        "displayName": "Card & Modal Title",
+        "purpose": "Títulos de formulários, caixas e cartões operacionais."
+      },
+      "body": {
+        "displayName": "Body & Table Data",
+        "purpose": "Corpo de texto, células de tabela de produtos e descrições."
+      },
+      "label": {
+        "displayName": "Label & Overline",
+        "purpose": "Cabeçalhos de coluna em caixa alta, legendas e subtítulos."
+      },
+      "barcode": {
+        "displayName": "Barcode Scanner Font",
+        "purpose": "Renderização óptica de códigos de barras EAN/39 para PDV."
+      }
+    },
+    "shadows": [
+      {
+        "name": "subtle",
+        "value": "0 1px 3px rgba(0, 0, 0, 0.05)",
+        "purpose": "Borda inferior de navbar e cartões rasos."
+      },
+      {
+        "name": "base",
+        "value": "0 6px 18px rgba(0, 0, 0, 0.08)",
+        "purpose": "Elevação padrão para cards, tabelas e contêineres operacionais."
+      },
+      {
+        "name": "elevated",
+        "value": "0 20px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05)",
+        "purpose": "Modais flutuantes, login e caixas de diálogo prioritárias."
+      },
+      {
+        "name": "action-glow",
+        "value": "0 4px 12px rgba(219, 118, 18, 0.3)",
+        "purpose": "Realce vibrante em botões de ação e faturamento (CTA)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-fast",
+        "value": "all 0.15s ease",
+        "purpose": "Transição instantânea para feedback de clique e botões."
+      },
+      {
+        "name": "ease-standard",
+        "value": "all 0.25s ease-in-out",
+        "purpose": "Transição padrão para abertura de menus, gavetas e hover em cards."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "576px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "992px" },
+      { "name": "xl", "value": "1200px" },
+      { "name": "xxl", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Brand Lockup Atacadão",
+      "kind": "custom",
+      "refersTo": "brand-lockup",
+      "description": "Logotipo institucional com microinteração de hover e subtítulo do portal.",
+      "html": "<a href=\"#\" class=\"ds-brand-lockup\"><div class=\"ds-brand-logo-box\">A</div><div class=\"ds-brand-text-group\"><span class=\"ds-brand-main\">ATACADÃO</span><span class=\"ds-brand-sub\">COTAÇÕES ONLINE</span></div></a>",
+      "css": ".ds-brand-lockup { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; user-select: none; font-family: 'Inter', sans-serif; transition: transform 0.2s ease, opacity 0.2s ease; } .ds-brand-lockup:hover { transform: translateY(-1px); opacity: 0.95; } .ds-brand-logo-box { width: 38px; height: 38px; background: #27ae60; color: #fff; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.12); transition: transform 0.3s ease; } .ds-brand-lockup:hover .ds-brand-logo-box { transform: scale(1.05) rotate(-3deg); } .ds-brand-text-group { display: flex; flex-direction: column; line-height: 1.1; text-align: left; } .ds-brand-main { font-weight: 900; font-size: 1.25rem; color: #db7612; letter-spacing: -0.5px; } .ds-brand-sub { font-size: 0.75rem; font-weight: 700; color: #27ae60; text-transform: uppercase; letter-spacing: 1px; }"
+    },
+    {
+      "name": "Botão Primário (Primary Button)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Botão de ação primária em verde esmeralda institucional.",
+      "html": "<button class=\"ds-btn-primary\">Confirmar Operação</button>",
+      "css": ".ds-btn-primary { background-color: #27ae60; color: #ffffff; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.875rem; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; transition: background-color 0.2s ease-in-out, transform 0.15s ease; outline: none; } .ds-btn-primary:hover { background-color: #219150; transform: translateY(-1px); } .ds-btn-primary:focus-visible { box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.25); }"
+    },
+    {
+      "name": "Botão de Ação Crítica (Action CTA)",
+      "kind": "button",
+      "refersTo": "button-action",
+      "description": "Botão prioritário em gradiente laranja para faturamento, cotação e avanço de fluxo.",
+      "html": "<button class=\"ds-btn-action\">Faturar Pedido</button>",
+      "css": ".ds-btn-action { background: linear-gradient(90deg, #db7612, #c66a0f); color: #ffffff; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem; padding: 12px 28px; border: none; border-radius: 6px; box-shadow: 0 4px 12px rgba(219, 118, 18, 0.3); cursor: pointer; transition: opacity 0.2s, box-shadow 0.2s, transform 0.15s; outline: none; } .ds-btn-action:hover { opacity: 0.95; box-shadow: 0 6px 16px rgba(219, 118, 18, 0.45); transform: translateY(-1px); } .ds-btn-action:focus-visible { box-shadow: 0 0 0 3px rgba(219, 118, 18, 0.35); }"
+    },
+    {
+      "name": "Input de Busca Operacional",
+      "kind": "input",
+      "refersTo": "input-base",
+      "description": "Campo de busca com ícone integrado e foco destacado em verde esmeralda.",
+      "html": "<div class=\"ds-search-wrapper\"><svg class=\"ds-search-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"></line></svg><input type=\"text\" class=\"ds-search-input\" placeholder=\"Buscar por SKU, Descrição ou Código de Barras...\" /></div>",
+      "css": ".ds-search-wrapper { position: relative; width: 100%; max-width: 500px; font-family: 'Inter', sans-serif; } .ds-search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: #64748b; pointer-events: none; } .ds-search-input { width: 100%; padding: 12px 16px 12px 42px; border-radius: 8px; border: 1px solid #e2e8f0; background-color: #f4fbf1; font-size: 0.875rem; font-weight: 500; color: #2c3e50; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s; outline: none; } .ds-search-input:focus { border-color: #27ae60; background-color: #ffffff; box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.15); }"
+    },
+    {
+      "name": "Card de Métrica / Estatística",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Contêiner de valor-chave com indicador de borda lateral sólida.",
+      "html": "<div class=\"ds-stat-card\"><span class=\"ds-stat-label\">Total Cotado Hoje</span><span class=\"ds-stat-val\">R$ 48.950,00</span></div>",
+      "css": ".ds-stat-card { background: #ffffff; padding: 20px 24px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); border-left: 4px solid #27ae60; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; gap: 6px; } .ds-stat-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #64748b; letter-spacing: 0.05em; } .ds-stat-val { font-size: 1.75rem; font-weight: 800; color: #2c3e50; }"
+    },
+    {
+      "name": "Caixa de Somatório Total",
+      "kind": "card",
+      "refersTo": "total-display",
+      "description": "Destaque de valor financeiro final com fundo amarelo operacional.",
+      "html": "<div class=\"ds-total-box\"><span class=\"ds-total-label\">TOTAL DO PEDIDO:</span><span class=\"ds-total-value\">R$ 1.250,80</span></div>",
+      "css": ".ds-total-box { background-color: #fef08a; padding: 10px 24px; border: 1px solid #e2e8f0; border-radius: 6px; display: inline-flex; align-items: center; gap: 16px; font-family: 'Inter', sans-serif; } .ds-total-label { font-weight: 800; font-size: 1.125rem; text-transform: uppercase; color: #2c3e50; } .ds-total-value { font-size: 1.75rem; font-weight: 900; color: #006d37; }"
+    },
+    {
+      "name": "Dropzone de Upload de Dados",
+      "kind": "custom",
+      "refersTo": "upload-area",
+      "description": "Área de arrastar e soltar arquivos de catálogo com animação de foco.",
+      "html": "<div class=\"ds-upload-area\"><svg class=\"ds-upload-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"></line></svg><span style=\"font-weight: 700; color: #2c3e50; font-size: 1rem;\">Clique ou arraste a planilha (.CSV) aqui</span><span style=\"font-size: 0.75rem; color: #64748b; margin-top: 4px;\">Catálogo SMG ou tabela de preços oficiais</span></div>",
+      "css": ".ds-upload-area { border: 2px dashed rgba(39, 174, 96, 0.4); background-color: #fcfdfc; padding: 40px; text-align: center; border-radius: 8px; cursor: pointer; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: 'Inter', sans-serif; } .ds-upload-area:hover { border-color: #27ae60; background-color: #f1f9f4; transform: translateY(-2px); } .ds-upload-icon { width: 44px; height: 44px; color: #27ae60; margin-bottom: 12px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Pragmatismo Operacional (Eficiência em Alta Escala)",
+    "overview": "O Atacadão Operational Design System foi concebido para atender às realidades de alta demanda do setor atacadista e de autosserviço (Cash & Carry). Em ambientes operacionais, onde operadores, compradores e administradores processam centenas de cotações, faturamentos e importações de catálogos diariamente, a interface não pode ser um obstáculo ornamental: ela deve agir como uma extensão ergonômica, rápida e confiável do trabalho humano.\n\nA filosofia visual rejeita layouts dispersos e transições desnecessariamente lentas. A identidade baseia-se na clareza estrutural, na legibilidade imediata de números e tabelas densas, e no contraste assertivo entre a solidez corporativa do Verde Institucional Atacadão (#006d37 / #27ae60) e a urgência energética do Laranja de Ação (#db7612). Cada decisão de espaçamento, cor e elevação comunica função, estado e prioridade.",
+    "keyCharacteristics": [
+      "Ergonomia Operacional: Tipografia robusta em Inter, dados numéricos alinhados à direita e suporte nativo a código de barras (Libre Barcode 39).",
+      "Contraste Funcional Rigoroso: O verde ancora a confiança institucional e a navegação; o laranja direciona ações irreversíveis ou de avanço de fluxo; alertas semânticos possuem bordas sólidas laterais de alto impacto.",
+      "Densidade Escaneável: Tabelas e cards organizados para permitir leitura rápida de SKU, descrição, lote e valores totais sem fadiga visual.",
+      "Microinterações Táteis: Feedback de foco com anel verde suave, estados ativos com elevação sutil e transições velozes (150ms - 200ms)."
+    ],
+    "rules": [
+      {
+        "name": "A Regra da Dualidade Verde-Laranja",
+        "body": "O Verde (#006d37 / #27ae60) representa a estrutura, a navegação institucional e o ambiente de trabalho seguro. O Laranja (#db7612) é reservado exclusivamente para o logotipo da marca e para o gatilho de avanço ou conclusão de negócio (gerar cotação, emitir pedido, faturar). Nunca use laranja para ações secundárias ou cancelamentos.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Borda Lateral Semântica",
+        "body": "Alertas de sistema e cards de métrica crítica devem aplicar uma borda esquerda sólida de 4px a 6px com a cor semântica do estado, permitindo identificação imediata na visão periférica do operador.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Caixa Alta em Cabeçalhos de Dados",
+        "body": "Todos os cabeçalhos de tabela (th), subtítulos de cards de estatísticas (.stat-label) e rótulos de contexto operacional devem ser formatados em uppercase, peso 700 e letter-spacing: 0.05em.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do Alinhamento Financeiro",
+        "body": "Valores monetários, quantidades fracionadas e totais sempre devem ser alinhados à direita (text-align: right) e formatados em peso semibold ou bold (600/800).",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra da Camada Tonal Preferencial",
+        "body": "Para separar elementos em uma mesma página operacional, priorize alternar entre o fundo da página (#f0f4f8), superfícies de cartão (#ffffff) e cabeçalhos em cinza sutil (#f8fafc), em vez de adicionar múltiplas sombras concorrentes.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do utilizar o Verde Institucional (#006d37 / #27ae60) para toda a estrutura de navegação, status ativo e ações primárias de rotina.",
+      "Do reservar o Laranja (#db7612) exclusivamente para o logotipo e para botões de ação final/conversão (.btn-action).",
+      "Do manter valores monetários e numéricos sempre alinhados à direita com peso 600 ou superior.",
+      "Do usar cabeçalhos de coluna e labels em uppercase com letter-spacing: 0.05em.",
+      "Do fornecer feedback visual em até 200ms para qualquer ação do operador (hover, foco, inclusão de item).",
+      "Do utilizar o anel de foco verde rgba(39, 174, 96, 0.15) em todos os inputs acessíveis via teclado."
+    ],
+    "donts": [
+      "Don't utilizar azul puro ou roxo para ações principais; isso descaracteriza a identidade de marca do Atacadão.",
+      "Don't aplicar fundos cinzas escuros no corpo das tabelas operacionais; o operador necessita de máximo contraste para digitação e conferência.",
+      "Don't utilizar animações com duração superior a 250ms em telas operacionais e de PDV; agilidade é prioritária.",
+      "Don't ocultar informações essenciais de SKU, código de barras e estoque dentro de tooltips em tabelas de cotação.",
+      "Don't misturar múltiplos raios de borda arbitrários; mantenha-se na escala canônica (4px, 6px, 8px, 12px, 999px).",
+      "Don't remover a borda esquerda sólida nos alertas de sistema; ela é o indicador visual imediato de conformidade ou erro."
+    ]
+  }
+}
